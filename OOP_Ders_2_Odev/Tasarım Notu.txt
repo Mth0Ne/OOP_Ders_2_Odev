@@ -1,0 +1,103 @@
+1030210054 ALPEREN TOKER
+ATÖLYE EKİPMAN REZERVASYON SİSTEMİ TASARIM NOTU
+
+1. ÖZGÜN OLMA KURAL ÖZETİ (Minimum 2 Kural Sağlandı toplam 6 tane özgün olma kuralı eklendi)
+
+1.1 Eğitim Şartı: Belirli ekipmanlar için eğitim alınması zorunludur. (Ekipman, Kullanici ve Yönetici sınıfları)
+1.2 Gecikme Cezası Kontrolü: İade sırasında maksimum sürenin aşılıp aşılmadığı kontrol edilir ve uyarı verilir.
+1.3 Üyelik Seviyesine Göre Limit: Kullanıcının üyelik seviyesi, aynı anda alabileceği ekipman sayısını sınırlar.
+1.4 Eğitim Kayıt Sistemi: Kullanıcıya eğitim kaydı eklenebilir ve ödünç alma öncesi kontrol edilir.
+1.5 Maksimum Kullanım Süresi: Bir rezervasyonun süresi otomatik olarak 3 gün ile sınırlandırılmıştır.
+1.6 Bakıma Alma İşlemi: Yöneticinin ekipmanı manuel olarak Bakım durumuna alabilmesi ve bu durumdayken ödünç vermeyi engellemesi zorunludur.
+
+2. AMAÇ VE TEKNİK ÖZET
+
+Bu proje, C# Konsol uygulaması olarak, atölye ekipmanlarının üyeler tarafından rezerve edilmesi, ödünç alınması ve iade
+edilmesi süreçlerini yönetmek içim tasarlanmıştır.
+Veri depolama, veritabanı kullanılmadan, bellek içi List/Dictionary yapıları ile sağlanmıştır.
+
+3. SINIF MİMARİSİ VE ERİŞİM TERCİHLERİ
+Tüm veri alanları zorunlu olarak 'private' tanımlanmış; dışarıdan erişim 'public' Properties (özellikler) veya metotlar 
+aracılığıyla kontrollü olarak sağlanmıştır.
+
+3.1. TEMEL VARLIK SINIFLARI
+
+SINIF ADI: Ekipman
+ROLÜ: Atölyede ödünç alınabilir ekipmanları temsil eder. Bakım durumu ve Eğitim Şartı (1 Numaralı özgün olma özelliği)
+bilgisi içerir.
+ÖZEL ALANLAR (private): _kod, _ad, _durum, _egitimGereksinimi.
+ERİŞİM: Okuma için Public Read-Only Properties (Kod, Ad). Durum güncellemesi için Public get/set Property (Durum).
+
+SINIF ADI: Kullanici
+ROLÜ: Sistemi kullanan üyeleri temsil eder. Üyelik Seviyesine Göre Limit (3 Numaralı özgün olma özelliği)
+ve alınan eğitim listesini (4 Numaralı özgün olma özelliği) tutar.
+ÖZEL ALANLAR (private): _id, _adSoyad, _maksimumOduncSayisi, _sahipOlunanEgitimler.
+ERİŞİM: Okuma için Public Properties (Id, AdSoyad). Eğitim eklemek için Public metot (EgitimEkle).
+
+SINIF ADI: Rezervasyon
+ROLÜ: Ekipmanın ne zaman, kim tarafından ödünç alındığını kaydeder. Maksimum Kullanım Süresi (3 gün,5 Numaralı özgün
+olma özelliği) burada belirlenir.
+ÖZEL ALANLAR (private): _ekipmanKod, _kullaniciId, _baslangicTarihi, _bitisTarihi, _iadeEdildiMi.
+ERİŞİM: Sadece Public Read-Only Properties.
+
+SINIF ADI: IslemKaydi
+ROLÜ: Ekipman iade edildikten sonra önceki kullanıcı bilgisini kalıcı olarak tutar. (Zorunlu Gereklilik)
+ÖZEL ALANLAR: Yok. Tüm veriler constructor ile set edilen Public Read-Only Properties'dir (get).
+
+3.2. YÖNETİM SINIFI VE ENUM
+
+SINIF ADI: EkipmanYoneticisi
+ROLÜ: Sistemin ana kontrol noktasını oluşturur. Tüm iş akışlarını (Ödünç Alma, İade), veri yönetimini (Dictionary, List) ve zorunlu/özgün kuralların denetimini yapar.
+ÖZEL ALANLAR (private): _ekipmanlar (Dictionary), _kullanicilar (Dictionary), _rezervasyonlar (List), _islemKayitlari (List).
+ERİŞİM: İşlemlerin tümü public metotlar (EkipmanOduncAl, EkipmanIadeEt, EkipmaniBakimaAl, TumDurumlariGoster) aracılığıyla yapılır. Tüm kural ihlallerinde Anlamlı Hata/İstisna Yönetimi (try-catch veya throw exception) kullanılır.
+
+YAPI ADI: Durum (Enum)
+ROLÜ: Ekipmanın anlık müsaitlik durumunu belirlemek.
+DEĞERLER: Müsait, Ödünçte, Bakımda.
+
+/home/alperentoker/RiderProjects/Study/1030210054_Ders_2_Odev/1030210054_Ders_2_Odev/bin/Debug/net9.0/1030210054_Ders_2_Odev
+
+--- İŞLEM 1: Ali (Eğitimli) 3D Yazıcıyı Ödünç Alıyor ---
+
+
+--> BAŞARILI: 3D Yazıcı (E001) Ali Yılmaz tarafından ödünç alındı.
+
+    İade Tarihi: 01.10.2025 (5 Numaralı özgün olma kuralı : Maks. 3 gün)
+
+--- İŞLEM 2: Ayşe (Eğitimsiz) 3D Yazıcıyı Almaya Çalışıyor ---
+
+
+Hata: 3D Yazıcı (E001) şu anda **ödünçte**.
+
+
+--> BAŞARILI: CNC Makinesi (E003) **Bakım** durumuna alındı.
+
+
+--- İŞLEM 4: Ali CNC Makinesini Almaya Çalışıyor (Bakım Kontrolü) ---
+
+
+Hata: CNC Makinesi (E003) şu anda **bakımda** olduğu için ödünç verilemez.
+
+
+--- İŞLEM 5: Ayşe Lehim Setini Ödünç Alıyor ---
+
+
+--> BAŞARILI: Lehim Seti (E002) Ayşe Demir tarafından ödünç alındı.
+
+    İade Tarihi: 01.10.2025 (5 Numaralı özgün olma kuralı : Maks. 3 gün)
+
+--- İŞLEM 6: Ayşe Lehim Setini İade Ediyor ---
+
+
+--> BAŞARILI: Lehim Seti (E002) iade edildi.
+
+    Önceki Kullanıcı ID: 102, İade Tarihi: 28.09.2025 00:01
+
+--- EKİPMAN DURUMLARI VE SON İŞLEMLER ---
+
+Ekipman: 3D Yazıcı      , Kodu: E001 , Durum: Ödünçte   , Önceki: Yok
+Ekipman: Lehim Seti     , Kodu: E002 , Durum: Müsait    , Önceki: Ayşe Demir (ID:102)
+Ekipman: CNC Makinesi   , Kodu: E003 , Durum: Bakımda   , Önceki: Yok
+
+Process finished with exit code 0.
+

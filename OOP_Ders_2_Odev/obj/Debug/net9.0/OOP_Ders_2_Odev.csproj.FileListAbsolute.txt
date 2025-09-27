@@ -1,0 +1,14 @@
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/bin/Debug/net9.0/OOP_Ders_2_Odev
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/bin/Debug/net9.0/OOP_Ders_2_Odev.deps.json
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/bin/Debug/net9.0/OOP_Ders_2_Odev.runtimeconfig.json
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/bin/Debug/net9.0/OOP_Ders_2_Odev.dll
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/bin/Debug/net9.0/OOP_Ders_2_Odev.pdb
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.GeneratedMSBuildEditorConfig.editorconfig
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.AssemblyInfoInputs.cache
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.AssemblyInfo.cs
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.csproj.CoreCompileInputs.cache
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.dll
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/refint/OOP_Ders_2_Odev.dll
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.pdb
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/OOP_Ders_2_Odev.genruntimeconfig.cache
+/home/alperentoker/Documents/Object Oriented Programming/Ödevler/00P_DERS_2_ODEV/1030210054_Ders_2_Odev/OOP_Ders_2_Odev/obj/Debug/net9.0/ref/OOP_Ders_2_Odev.dll
